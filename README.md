@@ -1,86 +1,86 @@
 # KZ_SCRATCHER
 
-**KZ_SCRATCHER**, yapay zekâ destekli bir Scratch 3 oyun oluşturma projesidir. Kullanıcının yazdığı oyun fikrini analiz ederek oyun planı oluşturmayı, karakterleri hazırlamayı ve sonucu Scratch `.sb3` proje dosyasına dönüştürmeyi amaçlar.
+**KZ_SCRATCHER** is an AI-powered Scratch 3 game generation project. It aims to transform users' game ideas into Scratch projects by analyzing prompts, planning game mechanics, creating characters, and generating `.sb3` files.
 
-Proje, yerel yapay zekâ modeli olarak **Ollama** kullanır. Böylece yapay zekâ işlemleri için harici API anahtarı gerekmez.
+The project uses **Ollama** to run AI models locally, so no external API key is required.
 
-## ✨ Özellikler
+## ✨ Features
 
-- Yerel yapay zekâ desteği (Ollama).
-- Doğal dille oyun fikri oluşturma.
-- Oyun karakterlerini ve sahnelerini planlama.
-- Karakterler için kostüm ve görsel oluşturma.
-- Wikimedia Commons üzerinden uygun lisanslı görsel arama.
-- Scratch bloklarını programatik olarak oluşturma.
-- Oluşturulan projeleri doğrulama.
-- Scratch 3 `.sb3` formatında çıktı alma.
-- Tkinter tabanlı masaüstü arayüzü.
+- Local AI support with Ollama.
+- Natural language game generation.
+- Game character and scene planning.
+- Character costume and visual generation.
+- Open-license asset search through Wikimedia Commons.
+- Programmatic Scratch block generation.
+- Generated project validation.
+- Scratch 3 `.sb3` project export.
+- Tkinter-based desktop interface.
 
-## 🖥️ Gereksinimler
+## 🖥️ Requirements
 
-- Windows 10 veya Windows 11
-- Python 3.12 veya üzeri
+- Windows 10 or Windows 11
+- Python 3.12 or later
 - Ollama
-- İnternet bağlantısı (Wikimedia Commons görsel araması için)
+- Internet connection (for Wikimedia Commons asset searches)
 
-## 📦 Kurulum
+## 📦 Installation
 
-### 1. Projeyi indir
-
-GitHub üzerinden projeyi ZIP olarak indirebilir veya Git ile klonlayabilirsin:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/thebest-sc/KZ_SCRATCHER.git
 ```
 
-Ardından proje klasörüne gir:
+Navigate to the project directory:
 
 ```bash
 cd KZ_SCRATCHER
 ```
 
-### 2. Gerekli Python paketlerini yükle
+### 2. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Ollama'yı kur
+### 3. Install Ollama
 
-Ollama'nın resmî web sitesinden indir:
+Download and install Ollama from its official website:
 
 https://ollama.com/
 
-Ardından terminali açıp modeli indir:
+Download the default AI model:
 
 ```bash
 ollama pull qwen2.5:3b
 ```
 
-### 4. Uygulamayı başlat
+### 4. Run the Application
 
 ```bash
 python main.py
 ```
 
-## 🎮 Nasıl Kullanılır?
+## 🎮 How to Use
 
-1. KZ_SCRATCHER uygulamasını başlat.
-2. Oyun oluşturma alanına istediğin oyunu tarif et.
-3. Örneğin:
+1. Launch KZ_SCRATCHER.
+2. Enter your game idea in the game creation area.
+3. Describe the game you want to create.
+
+**Example prompt:**
 
 ```text
-Deltarune tarzında bir RPG oyunu oluştur.
-Oyunda bir ana karakter, düşmanlar ve bir boss bulunsun.
-Diyalog sistemi ve farklı sahneler olsun.
+Create an RPG game inspired by Deltarune.
+Include a main character, enemies, and a boss.
+Add a dialogue system and multiple scenes.
 ```
 
-4. Yapay zekânın oyun fikrini analiz etmesini bekle.
-5. Oyun planının oluşturulmasını bekle.
-6. Proje oluşturma ve doğrulama işlemlerinin tamamlanmasını bekle.
-7. Oluşturulan `.sb3` dosyasını Scratch 3 üzerinden aç.
+4. Wait for the AI to analyze your idea.
+5. Allow the game plan to be generated.
+6. Wait for the project creation and validation process.
+7. Open the generated `.sb3` file in Scratch 3.
 
-## 📁 Proje Yapısı
+## 📁 Project Structure
 
 ```text
 KZ_SCRATCHER/
@@ -133,67 +133,66 @@ KZ_SCRATCHER/
 └── output/
 ```
 
-## 🧪 Test Etme
+## 🧪 Testing
 
-Projenin temel kontrollerini çalıştırmak için:
+Run the basic project checks:
 
 ```bash
 python main.py --check
 ```
 
-Testleri çalıştırmak için:
+Run the test suite:
 
 ```bash
 python main.py --test
 ```
 
-Python dosyalarının sözdizimini kontrol etmek için:
+Check Python files for syntax errors:
 
 ```bash
 python -m compileall .
 ```
 
-## 📂 Çıktılar
+## 📂 Output
 
-Oluşturulan Scratch projeleri `output/` klasörüne kaydedilir.
+Generated Scratch projects are saved in the `output/` directory.
 
-Scratch proje dosyaları `.sb3` uzantısına sahiptir.
-
-Bu dosyaları Scratch 3 editöründe açabilirsin:
+The generated files use the `.sb3` extension and can be opened using the Scratch 3 editor:
 
 https://scratch.mit.edu/projects/editor/
 
-## 🧠 Yapay Zekâ
+## 🧠 AI Model
 
-KZ_SCRATCHER, Ollama üzerinden yerel olarak çalışan `qwen2.5:3b` modelini kullanacak şekilde yapılandırılmıştır.
+KZ_SCRATCHER is configured to use the `qwen2.5:3b` model through Ollama.
 
-Model ayarları `config.py` dosyasından değiştirilebilir.
+The model configuration can be changed in `config.py`.
 
-Varsayılan Ollama adresi:
+**Default Ollama API endpoint:**
 
 ```text
 http://localhost:11434/api/chat
 ```
 
-Varsayılan model:
+**Default model:**
 
 ```text
 qwen2.5:3b
 ```
 
-## ⚠️ Bilinen Sınırlamalar
+## ⚠️ Known Limitations
 
-- Oluşturulan oyunların karmaşıklığı kullanılan yapay zekâ modeline bağlıdır.
-- Her Scratch özelliğinin henüz desteklenmesi garanti değildir.
-- Proje doğrulama testlerinden geçse bile Scratch editöründe tüm davranışların doğru çalışması garanti değildir.
-- Görsel araması Wikimedia Commons ile sınırlıdır.
-- Harici görsellerin lisans ve kullanım koşulları ayrıca kontrol edilmelidir.
+- Generated game complexity depends on the AI model.
+- Not all Scratch features may be supported yet.
+- Passing validation tests does not guarantee that every game behavior will work correctly in the Scratch editor.
+- Asset searching is currently limited to Wikimedia Commons.
+- Asset licenses and usage conditions should be checked before redistribution.
 
-## 📜 Lisans
+## 📜 License
 
-Bu proje henüz bir açık kaynak lisansı altında yayımlanmamıştır.
+This project has not yet been released under an open-source license.
 
 ---
 
-**KZ_SCRATCHER**  
+**KZ_SCRATCHER**
+
 *Turn your ideas into Scratch games.*
