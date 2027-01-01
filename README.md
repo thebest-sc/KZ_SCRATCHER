@@ -34,7 +34,7 @@ git clone https://github.com/thebest-sc/KZ_SCRATCHER.git
 Navigate to the project directory:
 
 ```bash
-cd "$HOME\Downloads\KZ_SCRATCHER"
+cd "$HOME\Downloads\KZ_SCRATCHER-main"
 ```
 
 ### 2. Install Dependencies
